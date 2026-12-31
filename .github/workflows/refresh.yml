@@ -1,4 +1,4 @@
-name: Refresh ski conditions
+name: Ski Conditions Auto Refresh
 
 on:
   workflow_dispatch:
