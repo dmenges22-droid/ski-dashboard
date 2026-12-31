@@ -1,105 +1,649 @@
 {
-  "updatedAt": null,
+  "updatedAt": "2026-12-31T19:39:40.085546+00:00",
   "source": "Official Vail Resorts lift and terrain status pages",
   "resorts": {
     "roundtop": {
       "name": "Roundtop Mountain Resort",
-      "status": "Unknown",
-      "liftsOpen": null,
-      "liftsTotal": null,
-      "trailsOpen": null,
-      "trailsTotal": null,
-      "sampleTrails": [],
+      "status": "Closed",
+      "liftsOpen": 0,
+      "liftsTotal": 9,
+      "trailsOpen": 0,
+      "trailsTotal": 21,
+      "sampleTrails": [
+        {
+          "name": "Discovery Area",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Drummer Boy",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Fanny Hill",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Magic Mountain",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Powderhorn",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Lower Exhibition",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Lower Lafayette",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Minuteman",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Susquehanna",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Barrett's Trail",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Bunker Hill",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Lower Gunbarrel",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        }
+      ],
       "baseDepth": null,
       "snow24h": null,
       "surface": "Check official report",
       "sourceUrl": "https://www.skiroundtop.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
-      "updatedAt": null
+      "updatedAt": null,
+      "id": "roundtop",
+      "conditionsSource": "embedded-json",
+      "conditionsSourceUrl": "https://www.skiroundtop.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+      "conditionsUpdatedAt": "2026-12-31T19:39:26.570191+00:00"
     },
     "liberty": {
       "name": "Liberty Mountain Resort",
-      "status": "Unknown",
-      "liftsOpen": null,
-      "liftsTotal": null,
-      "trailsOpen": null,
-      "trailsTotal": null,
-      "sampleTrails": [],
+      "status": "Closed",
+      "liftsOpen": 0,
+      "liftsTotal": 7,
+      "trailsOpen": 0,
+      "trailsTotal": 20,
+      "sampleTrails": [
+        {
+          "name": "Lower Eastwind",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Lower Heavenly",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Lower Strata",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Lower Ultra",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Sidewinder",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Upper Heavenly",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Whitney's Way",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Upper Eastwind",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Upper Strata",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Upper Ultra",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Adventure Alley",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Dipsy Doodle",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        }
+      ],
       "baseDepth": null,
       "snow24h": null,
       "surface": "Check official report",
       "sourceUrl": "https://www.libertymountainresort.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
-      "updatedAt": null
+      "updatedAt": null,
+      "id": "liberty",
+      "conditionsSource": "embedded-json",
+      "conditionsSourceUrl": "https://www.libertymountainresort.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+      "conditionsUpdatedAt": "2026-12-31T19:39:28.557782+00:00"
     },
     "whitetail": {
       "name": "Whitetail Resort",
-      "status": "Unknown",
-      "liftsOpen": null,
-      "liftsTotal": null,
-      "trailsOpen": null,
-      "trailsTotal": null,
-      "sampleTrails": [],
+      "status": "Closed",
+      "liftsOpen": 0,
+      "liftsTotal": 7,
+      "trailsOpen": 0,
+      "trailsTotal": 22,
+      "sampleTrails": [
+        {
+          "name": "Almost Home",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Launching Pad",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Northern Lights",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Sidewinder",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Snowpark",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Velvet",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Angel Drop - Lower",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Angel Drop - Upper",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Bob Small's Traverse",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Drop Out",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Fall Mount",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Fanciful",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        }
+      ],
       "baseDepth": null,
       "snow24h": null,
       "surface": "Check official report",
       "sourceUrl": "https://www.skiwhitetail.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
-      "updatedAt": null
+      "updatedAt": null,
+      "id": "whitetail",
+      "conditionsSource": "embedded-json",
+      "conditionsSourceUrl": "https://www.skiwhitetail.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+      "conditionsUpdatedAt": "2026-12-31T19:39:30.663149+00:00"
     },
     "jfbb": {
       "name": "Jack Frost / Big Boulder",
-      "status": "Unknown",
-      "liftsOpen": null,
-      "liftsTotal": null,
-      "trailsOpen": null,
-      "trailsTotal": null,
-      "sampleTrails": [],
+      "status": "Open",
+      "liftsOpen": 0,
+      "liftsTotal": 10,
+      "trailsOpen": 6,
+      "trailsTotal": 40,
+      "sampleTrails": [
+        {
+          "name": "Carbon Way",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Coal Chute",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Edelweiss",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Little Boulder",
+          "difficulty": "unknown",
+          "status": "Open",
+          "groomed": true
+        },
+        {
+          "name": "Lower Sitzmark",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Ski School Slopes",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Der Schuss",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Merry Widow",
+          "difficulty": "unknown",
+          "status": "Open",
+          "groomed": true
+        },
+        {
+          "name": "The Elbow",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Big Boulder",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Draufganger",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Hickory Run",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        }
+      ],
       "baseDepth": null,
       "snow24h": null,
       "surface": "Check official report",
       "sourceUrl": "https://www.jfbb.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
-      "updatedAt": null
+      "updatedAt": null,
+      "id": "jfbb",
+      "conditionsSource": "embedded-json",
+      "conditionsSourceUrl": "https://www.jfbb.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+      "conditionsUpdatedAt": "2026-12-31T19:39:32.522234+00:00"
     },
     "laurelmountain": {
       "name": "Laurel Mountain Ski Resort",
-      "status": "Unknown",
-      "liftsOpen": null,
-      "liftsTotal": null,
-      "trailsOpen": null,
-      "trailsTotal": null,
-      "sampleTrails": [],
+      "status": "Open",
+      "liftsOpen": 0,
+      "liftsTotal": 2,
+      "trailsOpen": 5,
+      "trailsTotal": 29,
+      "sampleTrails": [
+        {
+          "name": "Bobcat",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Deer Path",
+          "difficulty": "unknown",
+          "status": "Open",
+          "groomed": true
+        },
+        {
+          "name": "Innsbruck",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Last Chance",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Lower Broadway",
+          "difficulty": "unknown",
+          "status": "Open",
+          "groomed": true
+        },
+        {
+          "name": "Lower Old Innsbruck",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Lynx",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Middle Old Innsbruck",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Ski Top",
+          "difficulty": "unknown",
+          "status": "Open",
+          "groomed": true
+        },
+        {
+          "name": "Tame Cat",
+          "difficulty": "unknown",
+          "status": "Open",
+          "groomed": true
+        },
+        {
+          "name": "Upper Old Innsbruck",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Woodland",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        }
+      ],
       "baseDepth": null,
       "snow24h": null,
       "surface": "Check official report",
       "sourceUrl": "https://www.laurelmountainski.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
-      "updatedAt": null
+      "updatedAt": null,
+      "id": "laurelmountain",
+      "conditionsSource": "embedded-json",
+      "conditionsSourceUrl": "https://www.laurelmountainski.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+      "conditionsUpdatedAt": "2026-12-31T19:39:34.920416+00:00"
     },
     "hiddenvalley": {
       "name": "Hidden Valley Resort",
-      "status": "Unknown",
-      "liftsOpen": null,
-      "liftsTotal": null,
-      "trailsOpen": null,
-      "trailsTotal": null,
-      "sampleTrails": [],
+      "status": "Open",
+      "liftsOpen": 0,
+      "liftsTotal": 7,
+      "trailsOpen": 4,
+      "trailsTotal": 31,
+      "sampleTrails": [
+        {
+          "name": "Lower Comet",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Tracker",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Voyager",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Angels Elbow",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Blazer",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Cherokee",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Cougar",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Mustang",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Outback",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "The Bug",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Upper Comet",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Barracuda",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        }
+      ],
       "baseDepth": null,
       "snow24h": null,
       "surface": "Check official report",
       "sourceUrl": "https://www.hiddenvalleyresort.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
-      "updatedAt": null
+      "updatedAt": null,
+      "id": "hiddenvalley",
+      "conditionsSource": "embedded-json",
+      "conditionsSourceUrl": "https://www.hiddenvalleyresort.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+      "conditionsUpdatedAt": "2026-12-31T19:39:37.048636+00:00"
     },
     "7springs": {
       "name": "Seven Springs Mountain",
-      "status": "Unknown",
-      "liftsOpen": null,
-      "liftsTotal": null,
-      "trailsOpen": null,
-      "trailsTotal": null,
-      "sampleTrails": [],
+      "status": "Open",
+      "liftsOpen": 0,
+      "liftsTotal": 14,
+      "trailsOpen": 4,
+      "trailsTotal": 52,
+      "sampleTrails": [
+        {
+          "name": "Alpine Pass",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Boomerang",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Deer Pass",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Easy Rider Beginner Area",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Fawn Lane",
+          "difficulty": "unknown",
+          "status": "Open",
+          "groomed": true
+        },
+        {
+          "name": "Philips Run",
+          "difficulty": "unknown",
+          "status": "Open",
+          "groomed": true
+        },
+        {
+          "name": "Southwind Bridge",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Southwind Gully",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Southwind Tunnel",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Stowe Beginner Bowl",
+          "difficulty": "unknown",
+          "status": "Open",
+          "groomed": false
+        },
+        {
+          "name": "Tyrol Beginner Area",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        },
+        {
+          "name": "Uphill Travel: M-F 7-9am, S-S 6-8am",
+          "difficulty": "unknown",
+          "status": "Closed",
+          "groomed": false
+        }
+      ],
       "baseDepth": null,
       "snow24h": null,
       "surface": "Check official report",
       "sourceUrl": "https://www.7springs.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
-      "updatedAt": null
+      "updatedAt": null,
+      "id": "7springs",
+      "conditionsSource": "embedded-json",
+      "conditionsSourceUrl": "https://www.7springs.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+      "conditionsUpdatedAt": "2026-12-31T19:39:39.085413+00:00"
     }
   },
-  "errors": {}
+  "errors": {},
+  "refreshSummary": {
+    "successful": 7,
+    "failed": 0,
+    "errors": []
+  }
 }
