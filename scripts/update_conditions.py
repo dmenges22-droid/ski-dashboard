@@ -1,14 +1,29 @@
 #!/usr/bin/env python3
+"""Refresh lift/trail counts for the seven Mid-Atlantic Vail resorts.
+
+Uses only Python's standard library. It first looks for Vail's embedded
+FR.TerrainStatusFeed JSON (including variants wrapped in other page state),
+then falls back to the visible server-rendered "N / M Lifts Open" and
+"N / M Trails Open" counters. Existing data is preserved for resorts that
+cannot be read. The script fails without writing if no resort can be read.
 """
-Fetch lift/trail status from public Vail Resorts status pages and write data.json.
-Best effort: if a page's embedded data format changes, keep its prior values and record an error.
-"""
-import json, re, os
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+import time
 from datetime import datetime, timezone
+from html.parser import HTMLParser
+from pathlib import Path
+from typing import Any
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_PATH = os.path.join(ROOT, "data.json")
+ROOT = Path(__file__).resolve().parents[1]
+DATA_FILE = ROOT / "data.json"
+
 RESORTS = {
     "roundtop": "https://www.skiroundtop.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
     "liberty": "https://www.libertymountainresort.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
@@ -18,115 +33,292 @@ RESORTS = {
     "hiddenvalley": "https://www.hiddenvalleyresort.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
     "7springs": "https://www.7springs.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
 }
-NOW = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
-def fetch_page(url):
-    req = Request(url, headers={"User-Agent":"MidAtlanticSkiDashboard/1.0 (personal conditions dashboard)"})
-    with urlopen(req, timeout=30) as response:
-        return response.read().decode("utf-8", errors="replace")
+USER_AGENT = (
+    "Mozilla/5.0 (compatible; SkiConditionsDashboard/1.0; "
+    "+https://github.com/dmenges22-droid/ski-dashboard)"
+)
 
-def extract_status_json(html):
-    # Vail CMS pages embed their terrain status JSON in a module script.
-    scripts = re.findall(r'<script\b[^>]*type=["\']module["\'][^>]*>(.*?)</script>', html, re.I | re.S)
-    for script in scripts:
-        if "FR.TerrainStatusFeed" not in script:
+
+class PageText(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.parts: list[str] = []
+        self.in_script = 0
+        self.scripts: list[str] = []
+        self._script_parts: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag.lower() == "script":
+            self.in_script += 1
+            if self.in_script == 1:
+                self._script_parts = []
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag.lower() == "script" and self.in_script:
+            self.in_script -= 1
+            if self.in_script == 0:
+                self.scripts.append("".join(self._script_parts))
+
+    def handle_data(self, data: str) -> None:
+        if self.in_script:
+            self._script_parts.append(data)
+        else:
+            self.parts.append(data)
+
+
+def fetch_page(url: str) -> tuple[str, str]:
+    request = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml"})
+    with urlopen(request, timeout=35) as response:
+        charset = response.headers.get_content_charset() or "utf-8"
+        body = response.read().decode(charset, errors="replace")
+        return body, response.geturl()
+
+
+def looks_like_feed(value: Any) -> bool:
+    return (
+        isinstance(value, dict)
+        and isinstance(value.get("Lifts"), list)
+        and isinstance(value.get("GroomingAreas"), list)
+    )
+
+
+def walk_for_feed(value: Any) -> dict[str, Any] | None:
+    if looks_like_feed(value):
+        return value
+    if isinstance(value, dict):
+        for child in value.values():
+            found = walk_for_feed(child)
+            if found:
+                return found
+    elif isinstance(value, list):
+        for child in value:
+            found = walk_for_feed(child)
+            if found:
+                return found
+    return None
+
+
+def extract_feed_from_text(text: str, scan_wrapped_json: bool = True) -> dict[str, Any] | None:
+    # Known Vail assignment, with whitespace and wrapper variations tolerated.
+    marker = re.search(r"FR\s*\.\s*TerrainStatusFeed", text)
+    if marker:
+        tail = text[marker.end():]
+        equals = re.search(r"=\s*", tail)
+        if equals:
+            candidate = tail[equals.end():]
+            start = candidate.find("{")
+            if start >= 0:
+                try:
+                    parsed, _ = json.JSONDecoder().raw_decode(candidate[start:])
+                    found = walk_for_feed(parsed)
+                    if found:
+                        return found
+                    if looks_like_feed(parsed):
+                        return parsed
+                except json.JSONDecodeError:
+                    pass
+
+    # Some CMS versions wrap the feed inside a larger JSON state object.
+    # Restrict this more expensive scan to script contents, not the whole HTML page.
+    if not scan_wrapped_json:
+        return None
+    decoder = json.JSONDecoder()
+    for match in re.finditer(r"[\[{]", text):
+        try:
+            parsed, _ = decoder.raw_decode(text[match.start():])
+        except json.JSONDecodeError:
             continue
-        # Locate likely JSON object after the feed marker and parse by balanced braces.
-        marker = script.find("FR.TerrainStatusFeed")
-        tail = script[marker:]
-        starts = [m.start() for m in re.finditer(r"[\{\[]", tail)]
-        for start in starts:
-            candidate = tail[start:]
-            opening = candidate[0]
-            closing = "}" if opening == "{" else "]"
-            depth, in_string, escaped = 0, False, False
-            for pos, ch in enumerate(candidate):
-                if in_string:
-                    if escaped: escaped = False
-                    elif ch == "\\\\": escaped = True
-                    elif ch == '"': in_string = False
-                    continue
-                if ch == '"': in_string = True
-                elif ch == opening: depth += 1
-                elif ch == closing:
-                    depth -= 1
-                    if depth == 0:
-                        blob = candidate[:pos+1]
-                        try:
-                            obj = json.loads(blob)
-                            if isinstance(obj, dict) and ("Lifts" in obj or "GroomingAreas" in obj):
-                                return obj
-                        except json.JSONDecodeError:
-                            pass
-                        break
-    raise ValueError("Couldn't find the embedded Vail terrain-status JSON; site layout may have changed.")
+        found = walk_for_feed(parsed)
+        if found:
+            return found
+    return None
 
-def normalize_status(value):
-    if isinstance(value, bool): return "Open" if value else "Closed"
-    if isinstance(value, int):
-        return {1:"Open", 2:"Closed", 3:"Scheduled", 4:"On Hold"}.get(value, "Unknown")
-    text = str(value or "").strip().lower()
-    if text in ("open","opened","true","1"): return "Open"
-    if "hold" in text: return "On Hold"
-    if "sched" in text: return "Scheduled"
-    if "open" in text: return "Open"
-    if "clos" in text or text in ("false","0"): return "Closed"
-    return "Unknown"
 
-def parse_resort(payload):
-    lifts = payload.get("Lifts") or []
-    trails = []
-    for area in payload.get("GroomingAreas") or []:
-        for trail in area.get("Trails") or []:
-            trails.append(trail)
-    # Deduplicate trail entries by ID/name (some resort feeds repeat area summaries).
-    unique = {}
-    for t in trails:
-        key = str(t.get("Id") or t.get("Name") or "")
-        if key: unique[key] = t
-    trails = list(unique.values())
-    if not lifts or not trails:
-        raise ValueError(f"Feed had incomplete data (lifts={len(lifts)}, trails={len(trails)}).")
-    open_lifts = sum(1 for x in lifts if normalize_status(x.get("Status")) == "Open")
-    open_trails = sum(1 for x in trails if bool(x.get("IsOpen")))
-    total_lifts, total_trails = len(lifts), len(trails)
-    if open_trails > 0 or open_lifts > 0: status = "Open" if open_trails == total_trails else "Limited Terrain"
-    else: status = "Closed"
+def count_feed(feed: dict[str, Any]) -> dict[str, Any]:
+    lifts = [item for item in feed.get("Lifts", []) if isinstance(item, dict)]
+    trails: list[dict[str, Any]] = []
+    for area in feed.get("GroomingAreas", []):
+        if not isinstance(area, dict):
+            continue
+        area_name = area.get("Name", "")
+        for trail in area.get("Trails", []) or []:
+            if isinstance(trail, dict):
+                trail_copy = dict(trail)
+                trail_copy.setdefault("_area", area_name)
+                trails.append(trail_copy)
+
+    lifts_open = sum(1 for lift in lifts if str(lift.get("Status", "")).strip().lower() == "open")
+    trails_open = sum(1 for trail in trails if trail.get("IsOpen") is True or str(trail.get("IsOpen", "")).lower() == "true")
+
     samples = []
-    for t in trails[:8]:
-        diff = t.get("Difficulty", 0)
-        difficulty = {1:"green",2:"blue",3:"black",4:"black"}.get(diff, "blue")
-        samples.append({
-            "name": str(t.get("Name") or "Unnamed trail"),
-            "difficulty": difficulty,
-            "status": "Open" if bool(t.get("IsOpen")) else "Closed",
-            "groomed": bool(t.get("IsGroomed"))
-        })
+    for trail in trails:
+        name = trail.get("Name")
+        if not name:
+            continue
+        difficulty = str(trail.get("Difficulty", "unknown")).lower()
+        if difficulty not in {"green", "blue", "black", "double black", "terrain park"}:
+            difficulty = "unknown"
+        is_open = trail.get("IsOpen") is True or str(trail.get("IsOpen", "")).lower() == "true"
+        is_groomed = trail.get("IsGroomed") is True or str(trail.get("IsGroomed", "")).lower() == "true"
+        samples.append({"name": str(name), "difficulty": difficulty, "status": "Open" if is_open else "Closed", "groomed": is_groomed})
+        if len(samples) >= 12:
+            break
+
     return {
-        "status":status, "liftsOpen":open_lifts, "liftsTotal":total_lifts,
-        "trailsOpen":open_trails, "trailsTotal":total_trails,
-        "sampleTrails":samples, "updatedAt":NOW
+        "liftsOpen": lifts_open,
+        "liftsTotal": len(lifts),
+        "trailsOpen": trails_open,
+        "trailsTotal": len(trails),
+        "status": "Open" if lifts_open or trails_open else "Closed",
+        "sampleTrails": samples,
+        "sourceMethod": "embedded-json",
     }
 
-def main():
-    with open(DATA_PATH, encoding="utf-8") as f: current = json.load(f)
-    errors = {}
-    for resort_id, url in RESORTS.items():
-        try:
-            html = fetch_page(url)
-            parsed = parse_resort(extract_status_json(html))
-            current.setdefault("resorts", {}).setdefault(resort_id, {}).update(parsed)
-            current["resorts"][resort_id]["sourceUrl"] = url
-            print(f"OK {resort_id}: {parsed['liftsOpen']}/{parsed['liftsTotal']} lifts, {parsed['trailsOpen']}/{parsed['trailsTotal']} trails")
-        except Exception as exc:
-            errors[resort_id] = str(exc)
-            print(f"ERROR {resort_id}: {exc}")
-    current["updatedAt"] = NOW
-    current["source"] = "Official Vail Resorts status pages; fields not reported remain unchanged"
-    current["errors"] = errors
-    with open(DATA_PATH, "w", encoding="utf-8") as f: json.dump(current, f, indent=2)
-    # Fail the action if every source failed, so GitHub marks the run as failed.
-    if len(errors) == len(RESORTS):
-        raise SystemExit("All resort scrapes failed; preserving previous data and reporting failure.")
 
-if __name__ == "__main__": main()
+def count_visible_page(html: str, parser: PageText) -> dict[str, Any] | None:
+    visible = re.sub(r"\s+", " ", " ".join(parser.parts))
+    # The current resort pages display counters in the form "N / M Lifts Open".
+    lift_match = re.search(r"(\d+)\s*/\s*(\d+)\s*Lifts?\s*Open", visible, re.IGNORECASE)
+    trail_match = re.search(r"(\d+)\s*/\s*(\d+)\s*Trails?\s*Open", visible, re.IGNORECASE)
+    if not lift_match or not trail_match:
+        # Alternate ordering sometimes used in page text extraction.
+        lift_match = re.search(r"Lifts?\s*(\d+)\s*/\s*(\d+)", visible, re.IGNORECASE)
+        trail_match = re.search(r"Trails?\s*(\d+)\s*/\s*(\d+)", visible, re.IGNORECASE)
+    if not lift_match or not trail_match:
+        return None
+    lifts_open, lifts_total = map(int, lift_match.groups())
+    trails_open, trails_total = map(int, trail_match.groups())
+    return {
+        "liftsOpen": lifts_open,
+        "liftsTotal": lifts_total,
+        "trailsOpen": trails_open,
+        "trailsTotal": trails_total,
+        "status": "Open" if lifts_open or trails_open else "Closed",
+        "sourceMethod": "visible-page-counters",
+    }
+
+
+def scrape_resort(resort_id: str, url: str) -> dict[str, Any]:
+    html, final_url = fetch_page(url)
+    parser = PageText()
+    parser.feed(html)
+
+    # Search the complete HTML and individual scripts. Some CMS pages put the
+    # feed in a script while others wrap it in a larger state object.
+    feed = extract_feed_from_text(html, scan_wrapped_json=False)
+    if not feed:
+        for script in parser.scripts:
+            feed = extract_feed_from_text(script)
+            if feed:
+                break
+    if feed:
+        result = count_feed(feed)
+        result["sourceUrl"] = final_url
+        return result
+
+    visible_result = count_visible_page(html, parser)
+    if visible_result:
+        visible_result["sourceUrl"] = final_url
+        return visible_result
+
+    raise RuntimeError(
+        f"Could not find structured lift/trail data or visible counters. "
+        f"HTTP page length={len(html):,}; final URL={final_url}"
+    )
+
+
+def find_resort_records(root: Any) -> list[dict[str, Any]] | None:
+    if isinstance(root, dict):
+        for key in ("resorts", "Resorts", "data", "Data"):
+            value = root.get(key)
+            if isinstance(value, list) and any(isinstance(x, dict) and "id" in x for x in value):
+                return value
+            if isinstance(value, dict) and value and all(isinstance(x, dict) for x in value.values()):
+                if any(k in RESORTS for k in value):
+                    for resort_id, record in value.items():
+                        record.setdefault("id", resort_id)
+                    return list(value.values())
+        if root and all(isinstance(x, dict) for x in root.values()) and any(k in RESORTS for k in root):
+            for resort_id, record in root.items():
+                record.setdefault("id", resort_id)
+            return list(root.values())
+        for value in root.values():
+            found = find_resort_records(value)
+            if found:
+                return found
+    elif isinstance(root, list):
+        if any(isinstance(x, dict) and "id" in x for x in root):
+            return root
+        for value in root:
+            found = find_resort_records(value)
+            if found:
+                return found
+    return None
+
+
+def main() -> int:
+    if not DATA_FILE.exists():
+        print(f"ERROR: {DATA_FILE} does not exist", file=sys.stderr)
+        return 1
+
+    try:
+        original_text = DATA_FILE.read_text(encoding="utf-8")
+        data = json.loads(original_text)
+    except Exception as exc:
+        print(f"ERROR: Could not read data.json: {exc}", file=sys.stderr)
+        return 1
+
+    records = find_resort_records(data)
+    if records is None:
+        print("ERROR: data.json does not contain a resort list with id fields", file=sys.stderr)
+        return 1
+
+    by_id = {str(record.get("id")): record for record in records if isinstance(record, dict) and record.get("id")}
+    successes = 0
+    failures: list[dict[str, str]] = []
+
+    for resort_id, url in RESORTS.items():
+        record = by_id.get(resort_id)
+        if record is None:
+            failures.append({"id": resort_id, "error": "No matching resort record in data.json"})
+            print(f"ERROR {resort_id}: no matching data.json record", file=sys.stderr)
+            continue
+        try:
+            result = scrape_resort(resort_id, url)
+            # Only replace fields for which the source supplied a trustworthy value.
+            for field in ("liftsOpen", "liftsTotal", "trailsOpen", "trailsTotal", "status", "sampleTrails"):
+                if field in result:
+                    record[field] = result[field]
+            record["conditionsSource"] = result.get("sourceMethod")
+            record["conditionsSourceUrl"] = result.get("sourceUrl")
+            record["conditionsUpdatedAt"] = datetime.now(timezone.utc).isoformat()
+            successes += 1
+            print(
+                f"OK {resort_id}: {result['liftsOpen']}/{result['liftsTotal']} lifts, "
+                f"{result['trailsOpen']}/{result['trailsTotal']} trails ({result['sourceMethod']})"
+            )
+        except (HTTPError, URLError, TimeoutError, OSError, RuntimeError, ValueError) as exc:
+            failures.append({"id": resort_id, "error": str(exc)})
+            print(f"ERROR {resort_id}: {exc}", file=sys.stderr)
+        time.sleep(1.0)  # Be polite to the resort sites.
+
+    if successes == 0:
+        print("ERROR: No resort data was refreshed; data.json was left unchanged.", file=sys.stderr)
+        return 1
+
+    if isinstance(data, dict):
+        data["updatedAt"] = datetime.now(timezone.utc).isoformat()
+        data["refreshSummary"] = {"successful": successes, "failed": len(failures), "errors": failures}
+
+    # Atomic write: a failed/interrupted run cannot leave a truncated JSON file.
+    temp_file = DATA_FILE.with_suffix(".json.tmp")
+    temp_file.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    temp_file.replace(DATA_FILE)
+
+    print(f"Refresh complete: {successes}/{len(RESORTS)} resorts updated; {len(failures)} failed.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
