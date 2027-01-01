@@ -212,10 +212,15 @@ def scrape_resort(resort_id: str, url: str) -> dict[str, Any]:
             feed = extract_feed_from_text(script)
             if feed:
                 break
-    if feed:
-        result = count_feed(feed)
-        result["sourceUrl"] = final_url
-        return result
+  if feed:
+    print(f"DEBUG {resort_id} lift statuses:", [
+        (lift.get("Name"), lift.get("Status"), lift.get("IsOpen"))
+        for lift in feed.get("Lifts", [])
+        if isinstance(lift, dict)
+    ])
+    result = count_feed(feed)
+    result["sourceUrl"] = final_url
+    return result
 
     visible_result = count_visible_page(html, parser)
     if visible_result:
