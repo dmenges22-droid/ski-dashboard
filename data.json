@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T23:20:23.015777+00:00",
+  "updatedAt": "2027-01-02T01:00:58.753498+00:00",
   "source": "Official Vail Resorts lift and terrain status pages",
   "resorts": {
     "roundtop": {
@@ -91,7 +91,7 @@
       "id": "roundtop",
       "conditionsSource": "embedded-json",
       "conditionsSourceUrl": "https://www.skiroundtop.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
-      "conditionsUpdatedAt": "2027-01-01T23:20:09.250338+00:00"
+      "conditionsUpdatedAt": "2027-01-02T01:00:46.342226+00:00"
     },
     "liberty": {
       "name": "Liberty Mountain Resort",
@@ -182,7 +182,7 @@
       "id": "liberty",
       "conditionsSource": "embedded-json",
       "conditionsSourceUrl": "https://www.libertymountainresort.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
-      "conditionsUpdatedAt": "2027-01-01T23:20:11.446870+00:00"
+      "conditionsUpdatedAt": "2027-01-02T01:00:48.130282+00:00"
     },
     "whitetail": {
       "name": "Whitetail Resort",
@@ -273,7 +273,7 @@
       "id": "whitetail",
       "conditionsSource": "embedded-json",
       "conditionsSourceUrl": "https://www.skiwhitetail.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
-      "conditionsUpdatedAt": "2027-01-01T23:20:13.570529+00:00"
+      "conditionsUpdatedAt": "2027-01-02T01:00:49.932632+00:00"
     },
     "jfbb": {
       "name": "Jack Frost / Big Boulder",
@@ -364,7 +364,7 @@
       "id": "jfbb",
       "conditionsSource": "embedded-json",
       "conditionsSourceUrl": "https://www.jfbb.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
-      "conditionsUpdatedAt": "2027-01-01T23:20:15.775329+00:00"
+      "conditionsUpdatedAt": "2027-01-02T01:00:51.793058+00:00"
     },
     "laurelmountain": {
       "name": "Laurel Mountain Ski Resort",
@@ -455,7 +455,7 @@
       "id": "laurelmountain",
       "conditionsSource": "embedded-json",
       "conditionsSourceUrl": "https://www.laurelmountainski.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
-      "conditionsUpdatedAt": "2027-01-01T23:20:17.951638+00:00"
+      "conditionsUpdatedAt": "2027-01-02T01:00:53.725680+00:00"
     },
     "hiddenvalley": {
       "name": "Hidden Valley Resort",
@@ -546,7 +546,7 @@
       "id": "hiddenvalley",
       "conditionsSource": "embedded-json",
       "conditionsSourceUrl": "https://www.hiddenvalleyresort.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
-      "conditionsUpdatedAt": "2027-01-01T23:20:20.085631+00:00"
+      "conditionsUpdatedAt": "2027-01-02T01:00:55.790200+00:00"
     },
     "7springs": {
       "name": "Seven Springs Mountain",
@@ -637,7 +637,7 @@
       "id": "7springs",
       "conditionsSource": "embedded-json",
       "conditionsSourceUrl": "https://www.7springs.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
-      "conditionsUpdatedAt": "2027-01-01T23:20:22.015638+00:00"
+      "conditionsUpdatedAt": "2027-01-02T01:00:57.753341+00:00"
     }
   },
   "errors": {},
