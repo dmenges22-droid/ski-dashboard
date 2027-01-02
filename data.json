@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T12:53:01.157328+00:00",
+  "updatedAt": "2027-01-02T15:39:05.806474+00:00",
   "source": "Official Vail Resorts lift and terrain status pages",
   "resorts": {
     "roundtop": {
@@ -91,7 +91,7 @@
       "id": "roundtop",
       "conditionsSource": "embedded-json",
       "conditionsSourceUrl": "https://www.skiroundtop.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
-      "conditionsUpdatedAt": "2027-01-02T12:52:47.454801+00:00"
+      "conditionsUpdatedAt": "2027-01-02T15:38:52.640463+00:00"
     },
     "liberty": {
       "name": "Liberty Mountain Resort",
@@ -182,7 +182,7 @@
       "id": "liberty",
       "conditionsSource": "embedded-json",
       "conditionsSourceUrl": "https://www.libertymountainresort.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
-      "conditionsUpdatedAt": "2027-01-02T12:52:49.767206+00:00"
+      "conditionsUpdatedAt": "2027-01-02T15:38:54.739383+00:00"
     },
     "whitetail": {
       "name": "Whitetail Resort",
@@ -273,12 +273,12 @@
       "id": "whitetail",
       "conditionsSource": "embedded-json",
       "conditionsSourceUrl": "https://www.skiwhitetail.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
-      "conditionsUpdatedAt": "2027-01-02T12:52:51.894850+00:00"
+      "conditionsUpdatedAt": "2027-01-02T15:38:56.606153+00:00"
     },
     "jfbb": {
       "name": "Jack Frost / Big Boulder",
       "status": "Open",
-      "liftsOpen": 2,
+      "liftsOpen": 4,
       "liftsTotal": 10,
       "trailsOpen": 6,
       "trailsTotal": 40,
@@ -364,12 +364,12 @@
       "id": "jfbb",
       "conditionsSource": "embedded-json",
       "conditionsSourceUrl": "https://www.jfbb.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
-      "conditionsUpdatedAt": "2027-01-02T12:52:53.814275+00:00"
+      "conditionsUpdatedAt": "2027-01-02T15:38:58.897587+00:00"
     },
     "laurelmountain": {
       "name": "Laurel Mountain Ski Resort",
       "status": "Open",
-      "liftsOpen": 0,
+      "liftsOpen": 1,
       "liftsTotal": 2,
       "trailsOpen": 5,
       "trailsTotal": 29,
@@ -455,12 +455,12 @@
       "id": "laurelmountain",
       "conditionsSource": "embedded-json",
       "conditionsSourceUrl": "https://www.laurelmountainski.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
-      "conditionsUpdatedAt": "2027-01-02T12:52:56.104011+00:00"
+      "conditionsUpdatedAt": "2027-01-02T15:39:00.878353+00:00"
     },
     "hiddenvalley": {
       "name": "Hidden Valley Resort",
       "status": "Open",
-      "liftsOpen": 0,
+      "liftsOpen": 5,
       "liftsTotal": 7,
       "trailsOpen": 6,
       "trailsTotal": 31,
@@ -546,12 +546,12 @@
       "id": "hiddenvalley",
       "conditionsSource": "embedded-json",
       "conditionsSourceUrl": "https://www.hiddenvalleyresort.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
-      "conditionsUpdatedAt": "2027-01-02T12:52:58.017537+00:00"
+      "conditionsUpdatedAt": "2027-01-02T15:39:02.701840+00:00"
     },
     "7springs": {
       "name": "Seven Springs Mountain",
       "status": "Open",
-      "liftsOpen": 0,
+      "liftsOpen": 3,
       "liftsTotal": 14,
       "trailsOpen": 4,
       "trailsTotal": 52,
@@ -637,7 +637,7 @@
       "id": "7springs",
       "conditionsSource": "embedded-json",
       "conditionsSourceUrl": "https://www.7springs.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
-      "conditionsUpdatedAt": "2027-01-02T12:53:00.157157+00:00"
+      "conditionsUpdatedAt": "2027-01-02T15:39:04.806378+00:00"
     }
   },
   "errors": {},
